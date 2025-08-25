@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
+import API from '../services/api';
    const token = localStorage.getItem('token');
 const loggedInUserId = localStorage.getItem("userId");
 const isLoggedIn = !!localStorage.getItem('token');
@@ -19,7 +20,7 @@ export default function Home() {
  
     const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-    const res = await axios.get('https://minilinkedin-backend-production.up.railway.app/', {
+    const res = await API.get('api/post', {
       headers,
     });
 
@@ -39,8 +40,8 @@ export default function Home() {
     e.preventDefault();
     if (!content.trim()) return;
     try {
-      await axios.post(
-        'http://localhost:5000/api/post',
+      await API.post(
+        'api/post',
         { content },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -63,7 +64,7 @@ const handleCancelEdit = () => {
 };
 const handleSaveEdit = async (postId) => {
   try {
-    await axios.put(`http://localhost:5000/api/post/${postId}`, 
+    await API.put(`api/post/${postId}`, 
       { content: editedContent }, 
       { headers: { Authorization: `Bearer ${token}` } }
     );
@@ -77,7 +78,7 @@ const handleSaveEdit = async (postId) => {
 
 const handleDelete = async (postId) => {
   try {
-    await axios.delete(`http://localhost:5000/api/post/${postId}`, {
+    await API.delete(`api/post/${postId}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     fetchPosts();

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+// import axios from 'axios';
+import API from '../services/api';
 
 export default function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '', bio: '' });
@@ -15,7 +16,7 @@ export default function Register() {
   e.preventDefault();
   setError('');
   try {
-    const res = await axios.post('https://minilinkedin-backend-production.up.railway.app/', form);
+    const res = await API.post('/api/register', form);
 
     if (res.status === 201 && res.data?.message) {
       localStorage.setItem('token', res.data.token);

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+// import axios from 'axios';
+import API from '../services/api';
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -15,7 +16,7 @@ export default function Login() {
   e.preventDefault();
   setError('');
   try {
-    const res = await axios.post('https://minilinkedin-backend-production.up.railway.app/', form);
+    const res = await API.post('/api/login', form);
     const token = res.data.token;
     const user = res.data.user;
 

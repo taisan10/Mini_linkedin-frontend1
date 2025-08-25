@@ -4,7 +4,8 @@
 
 
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
+import API from '../services/api';
 import { useParams } from 'react-router-dom';
 
 const Profile = () => {
@@ -16,7 +17,7 @@ const Profile = () => {
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`https://minilinkedin-backend-production.up.railway.app/`, {
+      const res = await API.get('/profile/:id', {
         headers: { Authorization: `Bearer ${token}` },
       });
 
